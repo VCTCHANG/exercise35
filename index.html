@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Object Manipulation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+            color: #333;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 550px;
+            width: 100%;
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 1.2rem;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+            margin-top: 20px;
+        }
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+        }
+        .highlight {
+            color: #e06c75;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1 style="text-align: center; color: #2c3e50; font-size: 1.6rem; margin-bottom: 30px;">JavaScript Object Demo</h1>
+
+    <h2>1. List All Properties (原本的所有屬性)</h2>
+    <pre id="properties-list"></pre>
+
+    <h2>2. Action (執行刪除指令)</h2>
+    <p>Executing: <code class="highlight">delete Person.age;</code></p>
+
+    <h2>3. Object After Deleting 'age' (刪除後的物件狀態)</h2>
+    <pre id="result-object"></pre>
+</div>
+
+<script>
+    // 題目給的原始物件
+    var Person = {
+        firstName : "Tony",
+        lastName : "Lee",
+        age : 50,
+        eyeColor : "Blue"
+    };
+
+    // 1. 列出物件的所有屬性 (Keys)
+    var allProperties = Object.keys(Person);
+    document.getElementById('properties-list').textContent = JSON.stringify(allProperties);
+
+    // 2. 刪除 age 屬性
+    delete Person.age;
+
+    // 3. 印出刪除後的完整物件（轉成排版過的 JSON 字串顯示在網頁上）
+    document.getElementById('result-object').textContent = JSON.stringify(Person, null, 4);
+</script>
+
+</body>
+</html>
